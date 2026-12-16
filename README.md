@@ -1,50 +1,37 @@
-# 🎯 Headshot Tracker — Real-Time Face & Gesture Targeting HUD
+# Headshot Tracker
 
-Headshot Tracker is a real-time, browser-based face and gesture tracking system styled as a sci-fi HUD. It uses **MediaPipe** to lock a red crosshair onto your forehead and detect hand gestures that trigger hidden reactions like a surprise **cat meme video** 🐱.
-
-## 🔗 Live Preview
-
-🌐 [https://headshot-tracker.apoorvdarshan.com](https://headshot-tracker.apoorvdarshan.com)
-
-## 💻 Source Code
-
-📂 [https://github.com/apoorvdarshan/headshot-tracker](https://github.com/apoorvdarshan/headshot-tracker)
-
----
-
-## 🧠 Features
-
-- 🎯 **Real-time face tracking** with red crosshair overlay  
-- ✋ **Gesture recognition** (e.g., “hands up” triggers a cat meme)  
-- 🐱 Meme video surprise for fun interaction  
-- 📱 **Responsive** layout with dark sci-fi green theme  
-- 🍔 **Gesture guide toggle** with hamburger menu  
-- 💾 Built using HTML, CSS, JavaScript + MediaPipe (Face & Hands)
-
----
-
-## 📸 Preview
+[Open the live demo](https://headshot-tracker.apoorvdarshan.com) and allow camera access. A red crosshair follows your forehead in a mirrored webcam view. Raise both open hands to bring out the angry cat.
 
 https://github.com/user-attachments/assets/342c46ec-6ec1-4256-bddd-33932e162ca0
 
----
+## Try the gestures
 
-## ⚙️ Tech Stack
+Click **☰** to open the Gesture Guide. The cat clip can play with sound.
 
-- HTML5  
-- CSS3 (neon HUD styling, flex layout)  
-- JavaScript (DOM + MediaPipe integration)  
-- MediaPipe Face Detection + Hand Landmarks  
+| Try this | Watch for |
+| --- | --- |
+| Move your head from side to side | The crosshair moves with you and the **Target Lock** coordinates update. |
+| Hold both palms toward the camera, fingers pointing up | Green dots mark your hands and the cat clip loops. |
+| Move one hand out of view or close both fists | The clip disappears and resets for the next round. |
 
----
+**Seeing green dots but no cat?** Keep both hands in frame and move them closer to the camera. The demo checks whether each index fingertip is more than 10% of the frame height above or below its thumb tip. It can see both hands even when the gesture doesn't register.
 
-## 🙌 Show Support
+## Run locally
 
-Star ⭐ the repo if you like smart interfaces with fun surprises!  
-Let’s connect and build interactive web magic.
+With Git and Python 3 installed:
 
----
+```sh
+git clone https://github.com/apoorvdarshan/headshot-tracker.git
+cd headshot-tracker
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-## 👨‍💻 Created by
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). There's no build step. You'll need an internet connection to load MediaPipe and Font Awesome from their CDNs.
 
-[Apoorv Darshan](https://github.com/apoorvdarshan)
+## How it works
+
+[JavaScript](app.js) sends each camera frame through MediaPipe Face Detection and Hands in the browser. It draws the mirrored image and overlays on an HTML canvas. The [CSS](style.css) handles the responsive layout and neon green controls.
+
+Camera frames are processed locally. The hosted demo also uses a [visitor counter](visits.js) that stores the last counted date in browser storage. It skips local development URLs.
+
+Created by [Apoorv Darshan](https://github.com/apoorvdarshan) · [MIT License](LICENSE) · [Star the project on GitHub](https://github.com/apoorvdarshan/headshot-tracker)
