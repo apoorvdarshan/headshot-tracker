@@ -4,7 +4,7 @@ Headshot Tracker is a real-time, browser-based face and gesture tracking system 
 
 ## 🔗 Live Preview
 
-🌐 [https://headshot-tracker.apoorvdarshan.com](https://headshot-tracker.apoorvdarshan.com)
+🌐 [https://apoorvdarshan.github.io/headshot-tracker/](https://apoorvdarshan.github.io/headshot-tracker/)
 
 ## 💻 Source Code
 

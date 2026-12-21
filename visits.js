@@ -3,7 +3,7 @@
 // later loads only read the count. If the count can't be loaded, nothing is shown.
 (function () {
   const VISITS_URL = "https://visits.apoorvdarshan.com/v1/headshot-tracker";
-  const VISIT_DAY_KEY = "visit-day";
+  const VISIT_DAY_KEY = "headshot-tracker:visit-day";
 
   function loadVisits(onCount) {
     if (
